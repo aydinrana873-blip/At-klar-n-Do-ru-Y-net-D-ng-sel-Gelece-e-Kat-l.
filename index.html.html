@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth" data-theme="forest" data-bg="gradient">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EkoAyrıştır | Geri Dönüşüm ve Atık Ayrıştırma Portalı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. TEMA DEĞİŞKENLERİ (CSS CUSTOM PROPERTIES)
+           ========================================================================== */
+        :root, [data-theme="forest"] {
+            --color-primary: #10b981;
+            --color-primary-hover: #059669;
+            --color-secondary: #d97706;
+            --color-accent: #34d399;
+            --color-bg: #f0fdf4;
+            --color-bg-alt: #dcfce7;
+            --color-card: #ffffff;
+            --color-text: #064e3b;
+            --color-muted: #4b5563;
+            --color-border: #bbf7d0;
+            --nav-bg: rgba(255, 255, 255, 0.88);
+            --shadow-color: rgba(16, 185, 129, 0.12);
+            --bubble-1: rgba(16, 185, 129, 0.22);
+            --bubble-2: rgba(217, 119, 6, 0.16);
+        }
+
+        [data-theme="dark"] {
+            --color-primary: #22c55e;
+            --color-primary-hover: #4ade80;
+            --color-secondary: #38bdf8;
+            --color-accent: #a3e635;
+            --color-bg: #0f172a;
+            --color-bg-alt: #1e293b;
+            --color-card: #1e293b;
+            --color-text: #f8fafc;
+            --color-muted: #94a3b8;
+            --color-border: #334155;
+            --nav-bg: rgba(15, 23, 42, 0.9);
+            --shadow-color: rgba(0, 0, 0, 0.45);
+            --bubble-1: rgba(34, 197, 94, 0.18);
+            --bubble-2: rgba(56, 189, 248, 0.15);
+        }
+
+        [data-theme="pastel"] {
+            --color-primary: #a855f7;
+            --color-primary-hover: #9333ea;
+            --color-secondary: #14b8a6;
+            --color-accent: #f472b6;
+            --color-bg: #faf5ff;
+            --color-bg-alt: #f3e8ff;
+            --color-card: #ffffff;
+            --color-text: #3b0764;
+            --color-muted: #6b7280;
+            --color-border: #e9d5ff;
+            --nav-bg: rgba(250, 245, 255, 0.9);
+            --shadow-color: rgba(168, 85, 247, 0.12);
+            --bubble-1: rgba(244, 114, 182, 0.22);
+            --bubble-2: rgba(45, 212, 191, 0.22);
+        }
+
+        [data-theme="pink-yellow"] {
+            --color-primary: #ec4899;
+            --color-primary-hover: #db2777;
+            --color-secondary: #eab308;
+            --color-accent: #facc15;
+            --color-bg: #fffbeb;
+            --color-bg-alt: #fdf2f8;
+            --color-card: #ffffff;
+            --color-text: #831843;
+            --color-muted: #6b7280;
+            --color-border: #fbcfe8;
+            --nav-bg: rgba(255, 251, 235, 0.92);
+            --shadow-color: rgba(236, 72, 153, 0.15);
+            --bubble-1: rgba(236, 72, 153, 0.2);
+            --bubble-2: rgba(250, 204, 21, 0.28);
+        }
+
+        [data-theme="ocean"] {
+            --color-primary: #0284c7;
+            --color-primary-hover: #0369a1;
+            --color-secondary: #0d9488;
+            --color-accent: #38bdf8;
+            --color-bg: #f0f9ff;
+            --color-bg-alt: #e0f2fe;
+            --color-card: #ffffff;
+            --color-text: #0c4a6e;
+            --color-muted: #475569;
+            --color-border: #bae6fd;
+            --nav-bg: rgba(240, 249, 255, 0.9);
+            --shadow-color: rgba(2, 132, 199, 0.14);
+            --bubble-1: rgba(2, 132, 199, 0.2);
+            --bubble-2: rgba(13, 148, 136, 0.18);
+        }
+
+        /* ==========================================================================
+           2. TEMEL STİLLER VE ARKA PLAN MODLARI
+           ========================================================================== */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Arka Plan Modu 1: Temiz Degrade */
+        [data-bg="gradient"] body {
+            background-image: radial-gradient(circle at 15% 15%, var(--color-bg-alt) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 80%, var(--color-bg-alt) 0%, transparent 45%);
+        }
+
+        /* Arka Plan Modu 3: Geometrik Izgara */
+        [data-bg="grid"] body {
+            background-image: 
+                linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Arka Plan Canvas (Yapraklar & Parçacıklar) */
+        #bg-leaves-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            display: none;
+        }
+        [data-bg="leaves"] #bg-leaves-canvas {
+            display: block;
+        }
+
+        /* Arka Plan Baloncukları */
+        #bg-bubbles-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            display: none;
+        }
+        [data-bg="bubbles"] #bg-bubbles-layer {
+            display: block;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(55px);
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -45px) scale(1.12); }
+        }
+
+        /* Bileşen Yardımcıları */
+        .theme-card {
+            background-color: var(--color-card);
+            border: 1px solid var(--color-border);
+            box-shadow: 0 10px 25px -5px var(--shadow-color);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.35s ease, border-color 0.35s ease;
+        }
+        .theme-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .theme-btn-primary {
+            background-color: var(--color-primary);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .theme-btn-primary:hover {
+            background-color: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Simülasyon Sürükle-Bırak & Seçim Efektleri */
+        .waste-item {
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .waste-item:active {
+            cursor: grabbing;
+        }
+        .waste-item.selected-waste {
+            ring: 4px;
+            outline: 3px solid var(--color-primary);
+            transform: scale(1.06);
+        }
+        .bin-box {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .bin-box.drag-over {
+            transform: scale(1.06);
+            filter: brightness(1.08);
+            box-shadow: 0 0 0 4px var(--color-primary);
+        }
+
+        /* Zihin Haritası Düğümleri */
+        .mindmap-node {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .mindmap-node:hover {
+            transform: scale(1.06);
+        }
+        .mindmap-node.active-node {
+            outline: 4px solid var(--color-secondary);
+            transform: scale(1.08);
+        }
+
+        /* Kutlama Modalı & Parlayan Banner Efektleri */
+        @keyframes popInModal {
+            0% { opacity: 0; transform: scale(0.82) translateY(20px); }
+            70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop-in {
+            animation: popInModal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 18px var(--color-primary); }
+            50% { box-shadow: 0 0 32px var(--color-secondary); }
+        }
+        .glow-banner {
+            animation: glowPulse 2.2s infinite ease-in-out;
+        }
+
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- ARKA PLAN KATMANLARI -->
+    <canvas id="bg-leaves-canvas"></canvas>
+    <div id="bg-bubbles-layer">
+        <div class="bg-orb w-80 h-80 top-10 left-10" style="background: var(--bubble-1);"></div>
+        <div class="bg-orb w-96 h-96 bottom-10 right-10" style="background: var(--bubble-2); animation-delay: -4s;"></div>
+        <div class="bg-orb w-72 h-72 top-1/2 left-1/3" style="background: var(--bubble-1); animation-delay: -8s;"></div>
+    </div>
+
+    <!-- ==========================================================================
+         1. ÜST MENÜ (NAVBAR) & ÖZELLEŞTİRME KONTROLLERİ
+         ========================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors" style="background-color: var(--nav-bg); border-color: var(--color-border);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                
+                <!-- Logo -->
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-md transition-transform group-hover:rotate-12" style="background-color: var(--color-primary);">
+                        <i class="fa-solid fa-recycle text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-xl tracking-tight block leading-none">EkoAyrıştır</span>
+                        <span class="text-[11px] font-medium opacity-75">Sıfır Atık & Dönüşüm</span>
+                    </div>
+                </a>
+
+                <!-- Masaüstü Navigasyon -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold">
+                    <a href="#rapor" class="hover:opacity-75 transition">Rapor</a>
+                    <a href="#simulasyon" class="hover:opacity-75 transition">Simülasyon</a>
+                    <a href="#zihin-haritasi" class="hover:opacity-75 transition">Zihin Haritası</a>
+                    <a href="#gorsel-rehber" class="hover:opacity-75 transition">Görsel Rehber</a>
+                    <a href="#videolar" class="hover:opacity-75 transition">Videolar</a>
+                </nav>
+
+                <!-- Özelleştirme Kontrolleri & Mobil Menü Butonu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    
+                    <!-- Tema Seçici Dropdown -->
+                    <div class="relative" id="theme-menu-wrapper">
+                        <button type="button" id="theme-menu-btn" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition shadow-sm" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <i class="fa-solid fa-palette" style="color: var(--color-primary);"></i>
+                            <span class="hidden sm:inline">Tema</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                        </button>
+                        <div id="theme-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl shadow-2xl border py-2 z-50" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider opacity-60">Renk Teması Seç</div>
+                            <button type="button" data-set-theme="forest" class="theme-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 inline-block"></span>
+                                    Doğa Yeşili
+                                </span>
+                                <i class="fa-solid fa-check text-emerald-500 theme-check"></i>
+                            </button>
+                            <button type="button" data-set-theme="dark" class="theme-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-slate-800 border border-green-400 inline-block"></span>
+                                    Karanlık Mod
+                                </span>
+                                <i class="fa-solid fa-check text-green-400 theme-check hidden"></i>
+                            </button>
+                            <button type="button" data-set-theme="pastel" class="theme-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-purple-400 inline-block"></span>
+                                    Soft Pastel Tema
+                                </span>
+                                <i class="fa-solid fa-check text-purple-500 theme-check hidden"></i>
+                            </button>
+                            <button type="button" data-set-theme="pink-yellow" class="theme-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-r from-pink-500 to-yellow-400 inline-block"></span>
+                                    Pembe & Sarı Tema
+                                </span>
+                                <i class="fa-solid fa-check text-pink-500 theme-check hidden"></i>
+                            </button>
+                            <button type="button" data-set-theme="ocean" class="theme-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <span class="w-3.5 h-3.5 rounded-full bg-sky-500 inline-block"></span>
+                                    Okyanus Mavisi
+                                </span>
+                                <i class="fa-solid fa-check text-sky-500 theme-check hidden"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Arka Plan Seçici Dropdown -->
+                    <div class="relative" id="bg-menu-wrapper">
+                        <button type="button" id="bg-menu-btn" class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border transition shadow-sm" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--color-secondary);"></i>
+                            <span class="hidden sm:inline">Arka Plan</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+                        </button>
+                        <div id="bg-dropdown" class="hidden absolute right-0 mt-2 w-60 rounded-2xl shadow-2xl border py-2 z-50" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <div class="px-4 py-1.5 text-[11px] font-bold uppercase tracking-wider opacity-60">Arka Plan Stili</div>
+                            <button type="button" data-set-bg="gradient" class="bg-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-fill-drip w-4 text-center" style="color: var(--color-primary);"></i>
+                                    Temiz Degrade
+                                </span>
+                                <i class="fa-solid fa-check bg-check" style="color: var(--color-primary);"></i>
+                            </button>
+                            <button type="button" data-set-bg="leaves" class="bg-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-leaf w-4 text-center text-emerald-500"></i>
+                                    Yüzen Yapraklar (Canlı)
+                                </span>
+                                <i class="fa-solid fa-check bg-check hidden" style="color: var(--color-primary);"></i>
+                            </button>
+                            <button type="button" data-set-bg="grid" class="bg-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-border-all w-4 text-center text-blue-500"></i>
+                                    Geometrik Izgara
+                                </span>
+                                <i class="fa-solid fa-check bg-check hidden" style="color: var(--color-primary);"></i>
+                            </button>
+                            <button type="button" data-set-bg="bubbles" class="bg-option w-full text-left px-4 py-2.5 text-xs font-semibold flex items-center justify-between hover:opacity-80">
+                                <span class="flex items-center gap-2.5">
+                                    <i class="fa-solid fa-circle-dot w-4 text-center text-pink-500"></i>
+                                    Yumuşak Baloncuklar
+                                </span>
+                                <i class="fa-solid fa-check bg-check hidden" style="color: var(--color-primary);"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobil Menü Butonu -->
+                    <button type="button" id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl border" style="background-color: var(--color-card); border-color: var(--color-border);" aria-label="Menüyü Aç">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Navigasyon Çekmecesi -->
+        <div id="mobile-nav" class="hidden lg:hidden border-t px-4 py-4 space-y-2" style="background-color: var(--color-card); border-color: var(--color-border);">
+            <a href="#rapor" class="mobile-link block px-3 py-2 rounded-xl font-semibold text-sm">Rapor & İstatistikler</a>
+            <a href="#simulasyon" class="mobile-link block px-3 py-2 rounded-xl font-semibold text-sm">Atık Ayrıştırma Simülasyonu</a>
+            <a href="#zihin-haritasi" class="mobile-link block px-3 py-2 rounded-xl font-semibold text-sm">Zihin Haritası</a>
+            <a href="#gorsel-rehber" class="mobile-link block px-3 py-2 rounded-xl font-semibold text-sm">Görsel Rehber</a>
+            <a href="#videolar" class="mobile-link block px-3 py-2 rounded-xl font-semibold text-sm">Eğitim Videoları</a>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK -->
+    <main class="relative z-10 pt-20">
+
+        <!-- ==========================================================================
+             2. KAHRAMAN (HERO) BÖLÜMÜ
+             ========================================================================== -->
+        <section id="hero" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold border" style="background-color: var(--color-card); border-color: var(--color-border); color: var(--color-primary);">
+                        <i class="fa-solid fa-seedling"></i>
+                        <span>Gelecek İçin Doğru Ayrıştır, Doğayı Koru</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Atıklarını Doğru Yönet, <span style="color: var(--color-primary);">Döngüsel Geleceğe</span> Katıl.
+                    </h1>
+                    <p class="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0" style="color: var(--color-muted);">
+                        Geri dönüşüm verilerini incele, interaktif simülasyon ile atık ayrıştırma becerini test et, zihin haritasıyla sıfır atık felsefesini keşfet ve eğitim animasyonlarıyla süreçleri öğren.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#simulasyon" class="theme-btn-primary px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-lg flex items-center gap-2.5">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Simülasyonu Başlat</span>
+                        </a>
+                        <a href="#rapor" class="px-7 py-3.5 rounded-2xl font-bold text-sm sm:text-base border transition flex items-center gap-2.5 hover:opacity-85" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <i class="fa-solid fa-chart-pie" style="color: var(--color-secondary);"></i>
+                            <span>Raporu İncele</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Taraf Özet Görsel Kartı -->
+                <div class="lg:col-span-5">
+                    <div class="theme-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider opacity-60">Canlı Etki Özeti</span>
+                                <h3 class="text-xl font-extrabold mt-0.5">1 Ton Kağıt Geri Dönüşümü</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white text-xl" style="background-color: var(--color-primary);">
+                                <i class="fa-solid fa-tree"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--color-primary);">17 Ağaç</div>
+                                <div class="text-xs font-medium mt-1 opacity-75">Kesilmekten Kurtulur</div>
+                            </div>
+                            <div class="p-4 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--color-secondary);">4.100 kWh</div>
+                                <div class="text-xs font-medium mt-1 opacity-75">Enerji Tasarrufu</div>
+                            </div>
+                            <div class="p-4 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--color-primary);">28 m³</div>
+                                <div class="text-xs font-medium mt-1 opacity-75">Su Tasarrufu Sağlar</div>
+                            </div>
+                            <div class="p-4 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="text-2xl sm:text-3xl font-extrabold" style="color: var(--color-secondary);">%74</div>
+                                <div class="text-xs font-medium mt-1 opacity-75">Daha Az Hava Kirliliği</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             3. GERİ DÖNÜŞÜM RAPORU & İSTATİSTİKLER BÖLÜMÜ
+             ========================================================================== -->
+        <section id="rapor" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary);">Veri Analizi & Rapor</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Geri Dönüşüm Raporu & İstatistikler</h2>
+                <p class="text-sm sm:text-base mt-3" style="color: var(--color-muted);">
+                    Materyal bazlı geri kazanım oranlarını ve çevresel tasarruf metriklerini karşılaştırmalı olarak inceleyin.
+                </p>
+
+                <!-- Rapor Sekmeleri -->
+                <div class="inline-flex p-1.5 rounded-2xl border mt-6" style="background-color: var(--color-card); border-color: var(--color-border);">
+                    <button type="button" data-report-tab="turkey" class="report-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-white" style="background-color: var(--color-primary);">
+                        Türkiye Sıfır Atık Verileri
+                    </button>
+                    <button type="button" data-report-tab="global" class="report-tab-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition opacity-75 hover:opacity-100">
+                        Küresel Geri Dönüşüm Raporu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rapor İçerik Paneli -->
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Sol: İlerleme Çubukları -->
+                <div class="lg:col-span-7 theme-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 id="report-title" class="text-xl font-extrabold">Türkiye Sıfır Atık Geri Kazanım Oranları</h3>
+                            <span id="report-year-badge" class="px-3 py-1 rounded-full text-xs font-bold" style="background-color: var(--color-bg-alt); color: var(--color-primary);">2025-2026 Hedef & Gerçekleşen</span>
+                        </div>
+                        <div id="report-bars-container" class="space-y-5">
+                            <!-- JS ile dinamik doldurulacak -->
+                        </div>
+                    </div>
+                    <p id="report-footnote" class="text-xs mt-6 pt-4 border-t opacity-75" style="border-color: var(--color-border);">
+                        * Sıfır Atık Projesi kapsamında belediyeler, sanayi tesisleri ve lisanslı geri kazanım merkezlerinin yıllık ortalama verileridir.
+                    </p>
+                </div>
+
+                <!-- Sağ: Özet Etki Kartları -->
+                <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+                    <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shrink-0" style="background-color: var(--color-primary);">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase opacity-60">Yıllık Enerji Tasarrufu</div>
+                            <div id="stat-energy" class="text-2xl sm:text-3xl font-extrabold mt-0.5">1.45 Milyar kWh</div>
+                            <div id="stat-energy-desc" class="text-xs mt-1 opacity-75">Yaklaşık 480 bin hanenin yıllık elektriğine eşdeğer.</div>
+                        </div>
+                    </div>
+
+                    <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shrink-0 bg-emerald-600">
+                            <i class="fa-solid fa-tree"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase opacity-60">Kurtarılan Ağaç Sayısı</div>
+                            <div id="stat-trees" class="text-2xl sm:text-3xl font-extrabold mt-0.5">34.2 Milyon Ağaç</div>
+                            <div id="stat-trees-desc" class="text-xs mt-1 opacity-75">Kağıt ve karton ayrıştırma ile korunan orman varlığı.</div>
+                        </div>
+                    </div>
+
+                    <div class="theme-card rounded-3xl p-6 flex items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shrink-0" style="background-color: var(--color-secondary);">
+                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold uppercase opacity-60">Azaltılan Karbon Emisyonu</div>
+                            <div id="stat-carbon" class="text-2xl sm:text-3xl font-extrabold mt-0.5">4.8 Milyon Ton CO₂</div>
+                            <div id="stat-carbon-desc" class="text-xs mt-1 opacity-75">Sera gazı salınımında kayda değer azalma.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             4. İNTERAKTİF ATIK AYRIŞTIRMA SİMÜLASYONU (MİNİ OYUN)
+             ========================================================================== -->
+        <section id="simulasyon" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary);">Uygulamalı Eğitim</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Atık Ayrıştırma Simülasyonu</h2>
+                <p class="text-sm sm:text-base mt-3" style="color: var(--color-muted);">
+                    Atıkları sürükleyip ilgili geri dönüşüm kutusuna bırakın veya önce atığa tıklayıp ardından doğru kutuyu seçin!
+                </p>
+            </div>
+
+            <div class="theme-card rounded-3xl p-5 sm:p-8">
+                <!-- Üst Skor ve Durum Çubuğu -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b" style="border-color: var(--color-border);">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                        <div class="px-4 py-2 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                            <span class="text-xs opacity-70 block">Puan</span>
+                            <span id="sim-score" class="text-xl font-extrabold" style="color: var(--color-primary);">0</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                            <span class="text-xs opacity-70 block">Seri (Combo)</span>
+                            <span id="sim-combo" class="text-xl font-extrabold" style="color: var(--color-secondary);">0x</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                            <span class="text-xs opacity-70 block">Seviye</span>
+                            <span id="sim-level" class="text-xl font-extrabold">1</span>
+                        </div>
+                        <div class="px-4 py-2 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                            <span class="text-xs opacity-70 block">Kalan Atık</span>
+                            <span id="sim-remaining" class="text-xl font-extrabold">16</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="sim-reset-btn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-2 transition hover:opacity-80" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                        <i class="fa-solid fa-rotate-right" style="color: var(--color-primary);"></i>
+                        <span>Simülasyonu Yenile</span>
+                    </button>
+                </div>
+
+                <!-- Canlı Eğitici Geri Bildirim Kutusu -->
+                <div id="sim-feedback" class="mb-6 p-4 rounded-2xl border text-sm font-medium flex items-center gap-3 transition-all" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                    <i class="fa-solid fa-circle-info text-lg" style="color: var(--color-primary);"></i>
+                    <span>Başlamak için aşağıdan bir atık seçin ve uygun geri dönüşüm kutusuna gönderin.</span>
+                </div>
+
+                <!-- Atık Havuzu Alanı -->
+                <div class="mb-8">
+                    <div class="text-xs font-bold uppercase tracking-wider opacity-60 mb-3">Ayrıştırılacak Atıklar (Sürükle veya Tıkla)</div>
+                    <div id="waste-pool" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-3 min-h-[120px] p-4 rounded-2xl border border-dashed" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                        <!-- JS ile 16 farklı atık oluşturulacak -->
+                    </div>
+                </div>
+
+                <!-- Oyun Sonu Başarı Paneli (Gizli Başlar) -->
+                <div id="sim-complete-panel" class="hidden mb-8 p-6 sm:p-8 rounded-3xl text-center border-2 glow-banner relative overflow-hidden" style="background-color: var(--color-bg-alt); border-color: var(--color-primary);">
+                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white mb-3" style="background-color: var(--color-secondary);">
+                        <i class="fa-solid fa-star"></i>
+                        <span>Görev Başarıyla Tamamlandı</span>
+                    </div>
+                    <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-white text-3xl mb-3 shadow-lg" style="background-color: var(--color-primary);">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 id="sim-banner-title" class="text-2xl sm:text-3xl font-extrabold">Tebrikler, Doğa Kahramanı! 🎉</h3>
+                    <p id="sim-final-summary" class="text-sm sm:text-base mt-2 max-w-2xl mx-auto font-medium opacity-90"></p>
+                    <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                        <button type="button" id="sim-open-modal-btn" class="px-5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm border transition hover:opacity-85 inline-flex items-center gap-2" style="background-color: var(--color-card); border-color: var(--color-border);">
+                            <i class="fa-solid fa-award" style="color: var(--color-secondary);"></i>
+                            <span>Başarı Sertifikasını Gör</span>
+                        </button>
+                        <button type="button" id="sim-play-again-btn" class="theme-btn-primary px-6 py-2.5 rounded-2xl font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-md">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>Yeni Tura Başla / Tekrar Oyna</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6 Geri Dönüşüm Kutusu -->
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider opacity-60 mb-3">Geri Dönüşüm Kutuları</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <!-- Plastik (Sarı) -->
+                        <div data-bin="plastic" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-amber-500 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Sarı Kutu</span>
+                            <i class="fa-solid fa-bottle-water text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">Plastik</div>
+                                <div class="text-[11px] opacity-90">Pet, Poşet, Kapak</div>
+                            </div>
+                        </div>
+
+                        <!-- Kağıt (Mavi) -->
+                        <div data-bin="paper" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-blue-600 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Mavi Kutu</span>
+                            <i class="fa-solid fa-newspaper text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">Kağıt</div>
+                                <div class="text-[11px] opacity-90">Gazete, Karton, Defter</div>
+                            </div>
+                        </div>
+
+                        <!-- Cam (Yeşil) -->
+                        <div data-bin="glass" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-emerald-600 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Yeşil Kutu</span>
+                            <i class="fa-solid fa-wine-bottle text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">Cam</div>
+                                <div class="text-[11px] opacity-90">Kavanoz, Cam Şişe</div>
+                            </div>
+                        </div>
+
+                        <!-- Metal (Gri) -->
+                        <div data-bin="metal" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-slate-600 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Gri Kutu</span>
+                            <i class="fa-solid fa-can-food text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">Metal</div>
+                                <div class="text-[11px] opacity-90">Konserve, İçecek Kutusu</div>
+                            </div>
+                        </div>
+
+                        <!-- Organik (Kahverengi) -->
+                        <div data-bin="organic" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-amber-800 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Kahverengi</span>
+                            <i class="fa-solid fa-apple-whole text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">Organik</div>
+                                <div class="text-[11px] opacity-90">Meyve, Sebze, Çay Posası</div>
+                            </div>
+                        </div>
+
+                        <!-- E-Atık (Mor/Kırmızı) -->
+                        <div data-bin="ewaste" class="bin-box cursor-pointer rounded-2xl p-4 text-center text-white bg-purple-700 shadow-md flex flex-col items-center justify-between min-h-[150px]">
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-black/20 px-2.5 py-0.5 rounded-full">Mor / Özel</span>
+                            <i class="fa-solid fa-battery-three-quarters text-3xl my-2"></i>
+                            <div>
+                                <div class="font-extrabold text-base">E-Atık & Pil</div>
+                                <div class="text-[11px] opacity-90">Pil, Kablo, Eski Telefon</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             5. ETKİLEŞİMLİ ZİHİN HARİTASI (MIND MAP)
+             ========================================================================== -->
+        <section id="zihin-haritasi" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary);">Kavram Haritası</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Etkileşimli Sıfır Atık Zihin Haritası</h2>
+                <p class="text-sm sm:text-base mt-3" style="color: var(--color-muted);">
+                    Sıfır atık piramidinin 5 temel adımına tıklayarak alt kavramları, günlük yaşam ipuçlarını ve çevresel etkilerini inceleyin.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Sol: Görsel Düğüm Ağı -->
+                <div class="lg:col-span-7 theme-card rounded-3xl p-6 sm:p-8">
+                    <div class="flex flex-col items-center">
+                        <!-- Merkez Düğüm -->
+                        <div class="px-6 py-4 rounded-3xl text-white font-extrabold text-base sm:text-lg shadow-xl text-center mb-8 flex items-center gap-3" style="background-color: var(--color-primary);">
+                            <i class="fa-solid fa-earth-americas text-2xl"></i>
+                            <span>Sıfır Atık & Geri Dönüşüm</span>
+                        </div>
+
+                        <!-- Bağlantı Çizgisi Göstergesi -->
+                        <div class="w-0.5 h-6 -mt-8 mb-4 opacity-40" style="background-color: var(--color-primary);"></div>
+
+                        <!-- 5 Ana Dal Düğümü -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 w-full">
+                            <button type="button" data-mind-key="reduce" class="mindmap-node active-node p-4 rounded-2xl border text-left flex flex-col gap-2" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-minimize"></i>
+                                </div>
+                                <div class="font-extrabold text-base">1. Azalt (Reduce)</div>
+                                <div class="text-xs opacity-75">Tüketimi kaynağında sınırla</div>
+                            </button>
+
+                            <button type="button" data-mind-key="reuse" class="mindmap-node p-4 rounded-2xl border text-left flex flex-col gap-2" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-repeat"></i>
+                                </div>
+                                <div class="font-extrabold text-base">2. Yeniden Kullan</div>
+                                <div class="text-xs opacity-75">Tek kullanımlıktan kaçın</div>
+                            </button>
+
+                            <button type="button" data-mind-key="sort" class="mindmap-node p-4 rounded-2xl border text-left flex flex-col gap-2" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-layer-group"></i>
+                                </div>
+                                <div class="font-extrabold text-base">3. Ayrıştır (Sort)</div>
+                                <div class="text-xs opacity-75">Kaynağında temiz ayırma</div>
+                            </button>
+
+                            <button type="button" data-mind-key="recycle" class="mindmap-node p-4 rounded-2xl border text-left flex flex-col gap-2" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-recycle"></i>
+                                </div>
+                                <div class="font-extrabold text-base">4. Geri Dönüştür</div>
+                                <div class="text-xs opacity-75">Hammaddeye geri kazandır</div>
+                            </button>
+
+                            <button type="button" data-mind-key="compost" class="mindmap-node p-4 rounded-2xl border text-left flex flex-col gap-2 sm:col-span-2 md:col-span-2" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <div class="w-10 h-10 rounded-xl bg-amber-800 text-white flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <div class="font-extrabold text-base">5. Kompost Yap (Compost)</div>
+                                <div class="text-xs opacity-75">Organik atıkları doğal gübreye dönüştür</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Detay Bilgi Paneli -->
+                <div class="lg:col-span-5 theme-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between min-h-[360px]">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4" style="background-color: var(--color-bg-alt); color: var(--color-primary);">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Seçili Kavram Detayı</span>
+                        </div>
+                        <h3 id="mind-detail-title" class="text-2xl font-extrabold">1. Azalt (Reduce)</h3>
+                        <p id="mind-detail-desc" class="text-sm sm:text-base mt-3 leading-relaxed" style="color: var(--color-muted);">
+                            En iyi atık, hiç üretilmeyen atıktır. İhtiyaç dışı alışverişten kaçınmak ve gereksiz ambalajlı ürünleri tercih etmemek döngünün ilk adımıdır.
+                        </p>
+
+                        <div class="mt-5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider opacity-70 mb-2.5">Uygulama İpuçları</h4>
+                            <ul id="mind-detail-tips" class="space-y-2 text-sm">
+                                <!-- JS ile doldurulacak -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 p-4 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                        <div class="text-xs font-bold uppercase opacity-60">Çevresel Etki</div>
+                        <div id="mind-detail-impact" class="text-sm font-bold mt-1" style="color: var(--color-primary);">
+                            Hammadde madenciliğini ve üretim kaynaklı karbon ayak izini %40'a kadar azaltır.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             6. GÖRSEL REHBER & İNFOGRAFİK GALERİSİ
+             ========================================================================== -->
+        <section id="gorsel-rehber" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary);">Ayrıştırma Kılavuzu</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Görsel Rehber & İnfografik Galerisi</h2>
+                <p class="text-sm sm:text-base mt-3" style="color: var(--color-muted);">
+                    Geri dönüşüm kodlarını tanıyın ve atıklarınızı tesislere göndermeden önce nasıl hazırlamanız gerektiğini öğrenin.
+                </p>
+
+                <!-- Kategori Filtre Butonları -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+                    <button type="button" data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white transition" style="background-color: var(--color-primary);">
+                        Tümü
+                    </button>
+                    <button type="button" data-filter="plastic-metal" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition" style="background-color: var(--color-card); border-color: var(--color-border);">
+                        Plastik & Metal
+                    </button>
+                    <button type="button" data-filter="paper-glass" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition" style="background-color: var(--color-card); border-color: var(--color-border);">
+                        Kağıt & Cam
+                    </button>
+                    <button type="button" data-filter="organic-ewaste" class="gallery-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition" style="background-color: var(--color-card); border-color: var(--color-border);">
+                        Organik & E-Atık
+                    </button>
+                </div>
+            </div>
+
+            <!-- İnfografik Kartlar Grid -->
+            <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Kart 1: PET Plastik -->
+                <article data-category="plastic-metal" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Kod: 01 PET</span>
+                            <span class="text-xs font-bold opacity-60">Sarı Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-amber-500/10">
+                            <svg class="w-20 h-20 text-amber-500" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="24" y="6" width="16" height="6" rx="2"/>
+                                <path d="M22 12h20l4 10v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V22l4-10z"/>
+                                <path d="M18 30h28M18 42h28" stroke-dasharray="4 3"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">PET Su & İçecek Şişeleri</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Tek kullanımlık su ve meşrubat şişeleri %100 geri dönüştürülebilir. Tekstil elyafı ve yeni ambalaj üretiminde kullanılır.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> İçini boşaltın, hacim kaplamaması için sıkıştırarak ezin ve kapağını kapatıp sarı kutuya atın.
+                    </div>
+                </article>
+
+                <!-- Kart 2: Alüminyum & Çelik Metal -->
+                <article data-category="plastic-metal" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-800">Kod: 41 ALU</span>
+                            <span class="text-xs font-bold opacity-60">Gri Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-slate-500/10">
+                            <svg class="w-20 h-20 text-slate-500" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <ellipse cx="32" cy="12" rx="14" ry="4"/>
+                                <path d="M18 12v40c0 2.2 6.3 4 14 4s14-1.8 14-4V12"/>
+                                <path d="M24 28l8 8 8-8"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">Alüminyum İçecek & Konserve Kutuları</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Metaller kalite kaybı olmadan sonsuz kez geri dönüştürülebilir. Alüminyum geri dönüşümü %95 enerji tasarrufu sağlar.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> Yiyecek kalıntısı varsa sudan geçirin, keskin kenarlara dikkat ederek gri metal kutusuna bırakın.
+                    </div>
+                </article>
+
+                <!-- Kart 3: Oluklu Mukavva & Kağıt -->
+                <article data-category="paper-glass" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800">Kod: 20 PAP</span>
+                            <span class="text-xs font-bold opacity-60">Mavi Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-blue-500/10">
+                            <svg class="w-20 h-20 text-blue-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M12 20l20-10 20 10v24L32 54 12 44V20z"/>
+                                <path d="M12 20l20 10 20-10M32 30v24"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">Karton Kutu, Gazete & Defter</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Kargo kolileri, ofis kağıtları ve gazeteler selüloz lifleri ayrılarak yeni kağıt ürünlerine dönüştürülür.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> Yağlı pizza kutuları hariç tüm temiz kağıtları kuru tutun, kartonları düzleştirip katlayın.
+                    </div>
+                </article>
+
+                <!-- Kart 4: Renkli ve Renksiz Cam -->
+                <article data-category="paper-glass" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">Kod: 70 GL</span>
+                            <span class="text-xs font-bold opacity-60">Yeşil Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-emerald-500/10">
+                            <svg class="w-20 h-20 text-emerald-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="24" y="8" width="16" height="6" rx="2"/>
+                                <rect x="18" y="14" width="28" height="42" rx="6"/>
+                                <path d="M24 26h16M24 34h10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">Cam Kavanoz ve Şişeler</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Doğada 4000 yıl kaybolmayan cam, eritilerek %100 saflıkta defalarca yeniden şişe ve kavanoz haline getirilir.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> Metal kapaklarını ayırın (gri kutuya atın), pencere camı veya porselen karıştırmadan yeşil kumbaraya atın.
+                    </div>
+                </article>
+
+                <!-- Kart 5: Organik Biyobozunur Atıklar -->
+                <article data-category="organic-ewaste" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-900/15 text-amber-900">Biyo-Atık</span>
+                            <span class="text-xs font-bold opacity-60">Kahverengi Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-amber-800/10">
+                            <svg class="w-20 h-20 text-amber-800" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <path d="M32 52V28"/>
+                                <path d="M32 36c-10 0-16-8-16-16 8 0 16 6 16 16z"/>
+                                <path d="M32 28c10 0 16-8 16-16-8 0-16 6-16 16z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">Meyve, Sebze & Bahçe Atıkları</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Evsel atıkların yaklaşık %50'sini oluşturan organik atıklar, kompost ve biyogaz tesislerinde toprağa can verir.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> Plastik poşet içinde bırakmadan, doğrudan organik kutusuna veya bahçe kompost alanına aktarın.
+                    </div>
+                </article>
+
+                <!-- Kart 6: Elektronik Atıklar ve Piller -->
+                <article data-category="organic-ewaste" class="gallery-card theme-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-800">WEEE / E-Atık</span>
+                            <span class="text-xs font-bold opacity-60">Mor / Özel Kutu</span>
+                        </div>
+                        <div class="w-full h-36 rounded-2xl mb-4 flex items-center justify-center bg-purple-500/10">
+                            <svg class="w-20 h-20 text-purple-600" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="18" y="12" width="28" height="44" rx="4"/>
+                                <path d="M27 8h10v4H27z"/>
+                                <path d="M32 24l-5 10h10l-5 10"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-extrabold">Atık Piller & Küçük Ev Aletleri</h3>
+                        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color: var(--color-muted);">
+                            Ağır metaller içeren piller toprağı ve yeraltı sularını zehirler. İçlerindeki lityum, bakır ve altın geri kazanılır.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t text-xs" style="border-color: var(--color-border);">
+                        <strong style="color: var(--color-primary);">Nasıl Ayrıştırılır?</strong> Asla evsel çöpe atmayın; uçlarını bantlayarak atık pil kutularına veya belediye toplama noktalarına teslim edin.
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             7. EĞİTİM VİDEOLARI & İNTERAKTİF ANİMASYON MODÜLLERİ
+             ========================================================================== -->
+        <section id="videolar" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-extrabold uppercase tracking-widest" style="color: var(--color-primary);">Görsel Simülasyon & Eğitim</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Eğitim Videoları & Süreç Animasyonları</h2>
+                <p class="text-sm sm:text-base mt-3" style="color: var(--color-muted);">
+                    Geri dönüşüm tesislerinin çalışma mantığını, evde kompost yapımını ve plastiklerin dönüşüm yolculuğunu interaktif canvas ekranında izleyin.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Sol: Video / Modül Seçim Listesi -->
+                <div class="lg:col-span-4 space-y-4">
+                    <button type="button" data-video-id="0" class="video-select-btn w-full text-left theme-card rounded-2xl p-5 border-2 transition" style="border-color: var(--color-primary);">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl text-white flex items-center justify-center font-extrabold shrink-0" style="background-color: var(--color-primary);">1</div>
+                            <div>
+                                <h3 class="font-extrabold text-sm sm:text-base">Atık Ayrıştırma Tesisi Nasıl Çalışır?</h3>
+                                <span class="text-xs opacity-70">Optik okuyucu, mıknatıs ve balyalama</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-video-id="1" class="video-select-btn w-full text-left theme-card rounded-2xl p-5 border transition" style="border-color: var(--color-border);">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-800 text-white flex items-center justify-center font-extrabold shrink-0">2</div>
+                            <div>
+                                <h3 class="font-extrabold text-sm sm:text-base">Evde Kompost Yapım Süreci</h3>
+                                <span class="text-xs opacity-70">Yeşil ve kahverengi katman döngüsü</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button type="button" data-video-id="2" class="video-select-btn w-full text-left theme-card rounded-2xl p-5 border transition" style="border-color: var(--color-border);">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-extrabold shrink-0">3</div>
+                            <div>
+                                <h3 class="font-extrabold text-sm sm:text-base">Plastiklerin Yeni Hayat Yolculuğu</h3>
+                                <span class="text-xs opacity-70">Kırma, yıkama, granül ve yeni ürün</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Sağ: İnteraktif Canvas Video Oynatıcı -->
+                <div class="lg:col-span-8 theme-card rounded-3xl p-4 sm:p-6">
+                    <!-- Canvas Ekranı -->
+                    <div class="relative w-full rounded-2xl overflow-hidden border bg-slate-900" style="border-color: var(--color-border); aspect-ratio: 16 / 9;">
+                        <canvas id="edu-video-canvas" class="w-full h-full block"></canvas>
+                        
+                        <!-- Üst Bilgi Şeridi -->
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span id="video-badge-title" class="px-3 py-1 rounded-full text-xs font-bold bg-black/65 text-white backdrop-blur-sm">
+                                Modül 1: Atık Ayrıştırma Tesisi Nasıl Çalışır?
+                            </span>
+                            <span id="video-status-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/90 text-white">
+                                Oynatılıyor
+                            </span>
+                        </div>
+
+                        <!-- Alt Altyazı / Seslendirme Bandı -->
+                        <div class="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-black/75 text-white text-xs sm:text-sm text-center backdrop-blur-sm">
+                            <i class="fa-solid fa-closed-captioning mr-1.5 text-emerald-400"></i>
+                            <span id="video-subtitle-text">Karışık geri dönüşüm atıkları konveyör bandına aktarılıyor...</span>
+                        </div>
+                    </div>
+
+                    <!-- Oynatıcı Kontrol Butonları -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 mt-4 pt-2">
+                        <div class="flex items-center gap-2.5">
+                            <button type="button" id="video-play-btn" class="theme-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Oynat</span>
+                            </button>
+                            <button type="button" id="video-pause-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-2 transition hover:opacity-80" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <i class="fa-solid fa-pause"></i>
+                                <span>Duraklat</span>
+                            </button>
+                            <button type="button" id="video-restart-btn" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-2 transition hover:opacity-80" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Başa Sar</span>
+                            </button>
+                        </div>
+
+                        <div class="text-xs font-semibold opacity-75">
+                            Etkileşimli HTML5 Canvas Eğitim Modülü
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer class="relative z-10 border-t mt-12 py-10 px-4 sm:px-6 lg:px-8" style="background-color: var(--color-card); border-color: var(--color-border);">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white" style="background-color: var(--color-primary);">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <span class="font-extrabold text-base">EkoAyrıştır</span>
+            </div>
+            <p class="text-xs sm:text-sm opacity-75">
+                Sürdürülebilir bir dünya için kaynağında doğru ayrıştırma eğitim platformu.
+            </p>
+            <div class="text-xs font-semibold opacity-70">
+                © 2026 EkoAyrıştır Portalı
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         KAZANMA / TEBRİK MODALI (KUTLAMA PENCERESİ & KONFETİ CANVAS)
+         ========================================================================== -->
+    <div id="win-modal-overlay" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <!-- Konfeti & Yaprak Yağmuru Canvas Katmanı -->
+        <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[101]"></canvas>
+
+        <!-- Modal Kartı -->
+        <div id="win-modal-card" class="relative z-[102] w-full max-w-lg rounded-3xl p-6 sm:p-8 border-2 shadow-2xl text-center animate-pop-in" style="background-color: var(--color-card); border-color: var(--color-primary);">
+            <!-- Kapat Butonu -->
+            <button type="button" id="win-modal-close-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border opacity-75 hover:opacity-100 transition" style="background-color: var(--color-bg); border-color: var(--color-border);" aria-label="Pencereyi Kapat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Üst Rozet / Kupa İkonu -->
+            <div class="relative w-20 h-20 mx-auto mb-4">
+                <div class="absolute inset-0 rounded-full animate-ping opacity-25" style="background-color: var(--color-primary);"></div>
+                <div class="relative w-20 h-20 rounded-full flex items-center justify-center text-white text-4xl shadow-xl" style="background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+            </div>
+
+            <!-- Dinamik Tebrik Başlığı & Alt Mesaj -->
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-2" style="background-color: var(--color-bg-alt); color: var(--color-primary);">
+                Bölüm Tamamlandı!
+            </span>
+            <h3 id="win-modal-title" class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                Tebrikler, Doğa Kahramanı! 🎉
+            </h3>
+            <p id="win-modal-subtitle" class="text-sm mt-2 opacity-80">
+                Tüm atıkları doğru geri dönüşüm kutularına yerleştirerek döngüsel ekonomiye harika bir katkı sağladın!
+            </p>
+
+            <!-- İstatistik Kartları (Puan & Doğruluk Oranı) -->
+            <div class="grid grid-cols-2 gap-3 my-5">
+                <div class="p-3.5 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                    <div class="text-[11px] font-bold uppercase opacity-65">Toplam Puan</div>
+                    <div id="win-modal-score" class="text-2xl font-extrabold mt-0.5" style="color: var(--color-primary);">0</div>
+                </div>
+                <div class="p-3.5 rounded-2xl border" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                    <div class="text-[11px] font-bold uppercase opacity-65">Doğruluk Oranı</div>
+                    <div id="win-modal-accuracy" class="text-2xl font-extrabold mt-0.5" style="color: var(--color-secondary);">%100</div>
+                </div>
+            </div>
+
+            <!-- Doğaya Sağlanan Somut Katkı Kutusu -->
+            <div class="p-4 rounded-2xl border text-left flex items-center gap-3.5 mb-6" style="background-color: var(--color-bg-alt); border-color: var(--color-primary);">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center text-white text-xl shrink-0" style="background-color: var(--color-primary);">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Çevresel Kazanım Raporu</div>
+                    <p id="win-modal-impact" class="text-xs sm:text-sm font-bold mt-0.5">
+                        Bu turda ayrıştırdığın atıklarla yaklaşık 4.2 kg CO₂ salımını önledin!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" id="win-modal-replay-btn" class="theme-btn-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Yeni Tura Başla / Tekrar Oyna</span>
+                </button>
+                <button type="button" id="win-modal-dismiss-btn" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl font-bold text-sm border transition hover:opacity-80" style="background-color: var(--color-bg); border-color: var(--color-border);">
+                    Sonuçları İncele
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT UYGULAMA MOTORU (MODÜLER & HATASIZ)
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            'use strict';
+
+            /* ----------------------------------------------------------------------
+               1. TEMA & ARKA PLAN YÖNETİMİ VE AÇILIR MENÜLER
+               ---------------------------------------------------------------------- */
+            const htmlEl = document.documentElement;
+            const themeMenuBtn = document.getElementById('theme-menu-btn');
+            const themeDropdown = document.getElementById('theme-dropdown');
+            const bgMenuBtn = document.getElementById('bg-menu-btn');
+            const bgDropdown = document.getElementById('bg-dropdown');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            // Tema açılır menüsü
+            if (themeMenuBtn && themeDropdown) {
+                themeMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    themeDropdown.classList.toggle('hidden');
+                    if (bgDropdown) bgDropdown.classList.add('hidden');
+                });
+            }
+
+            // Arka plan açılır menüsü
+            if (bgMenuBtn && bgDropdown) {
+                bgMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    bgDropdown.classList.toggle('hidden');
+                    if (themeDropdown) themeDropdown.classList.add('hidden');
+                });
+            }
+
+            // Mobil menü aç/kapat
+            if (mobileMenuBtn && mobileNav) {
+                mobileMenuBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileNav.classList.toggle('hidden');
+                });
+
+                mobileNav.querySelectorAll('.mobile-link').forEach((link) => {
+                    link.addEventListener('click', () => {
+                        mobileNav.classList.add('hidden');
+                    });
+                });
+            }
+
+            // Dışarı tıklandığında açılır menüleri kapat
+            document.addEventListener('click', (e) => {
+                if (themeDropdown && !themeDropdown.contains(e.target) && e.target !== themeMenuBtn) {
+                    themeDropdown.classList.add('hidden');
+                }
+                if (bgDropdown && !bgDropdown.contains(e.target) && e.target !== bgMenuBtn) {
+                    bgDropdown.classList.add('hidden');
+                }
+            });
+
+            // Tema seçimi uygulama
+            const themeOptions = document.querySelectorAll('.theme-option');
+            themeOptions.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const selectedTheme = btn.getAttribute('data-set-theme');
+                    if (!selectedTheme) return;
+
+                    htmlEl.setAttribute('data-theme', selectedTheme);
+
+                    // Tik işaretlerini güncelle
+                    themeOptions.forEach((opt) => {
+                        const checkIcon = opt.querySelector('.theme-check');
+                        if (checkIcon) {
+                            if (opt.getAttribute('data-set-theme') === selectedTheme) {
+                                checkIcon.classList.remove('hidden');
+                            } else {
+                                checkIcon.classList.add('hidden');
+                            }
+                        }
+                    });
+
+                    if (themeDropdown) themeDropdown.classList.add('hidden');
+                });
+            });
+
+            // Arka plan seçimi uygulama
+            const bgOptions = document.querySelectorAll('.bg-option');
+            bgOptions.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const selectedBg = btn.getAttribute('data-set-bg');
+                    if (!selectedBg) return;
+
+                    htmlEl.setAttribute('data-bg', selectedBg);
+
+                    bgOptions.forEach((opt) => {
+                        const checkIcon = opt.querySelector('.bg-check');
+                        if (checkIcon) {
+                            if (opt.getAttribute('data-set-bg') === selectedBg) {
+                                checkIcon.classList.remove('hidden');
+                            } else {
+                                checkIcon.classList.add('hidden');
+                            }
+                        }
+                    });
+
+                    if (bgDropdown) bgDropdown.classList.add('hidden');
+                });
+            });
+
+            /* ----------------------------------------------------------------------
+               2. ARKA PLAN YÜZEN YAPRAKLAR CANVAS ANİMASYONU
+               ---------------------------------------------------------------------- */
+            const leavesCanvas = document.getElementById('bg-leaves-canvas');
+            if (leavesCanvas) {
+                const lCtx = leavesCanvas.getContext('2d');
+                let leaves = [];
+
+                const resizeLeavesCanvas = () => {
+                    leavesCanvas.width = window.innerWidth;
+                    leavesCanvas.height = window.innerHeight;
+                };
+                resizeLeavesCanvas();
+                window.addEventListener('resize', resizeLeavesCanvas);
+
+                for (let i = 0; i < 28; i++) {
+                    leaves.push({
+                        x: Math.random() * leavesCanvas.width,
+                        y: Math.random() * leavesCanvas.height,
+                        size: 7 + Math.random() * 10,
+                        speedY: 0.4 + Math.random() * 0.9,
+                        speedX: -0.4 + Math.random() * 0.8,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: -0.02 + Math.random() * 0.04,
+                        opacity: 0.18 + Math.random() * 0.25
+                    });
+                }
+
+                const animateLeaves = () => {
+                    if (htmlEl.getAttribute('data-bg') === 'leaves') {
+                        lCtx.clearRect(0, 0, leavesCanvas.width, leavesCanvas.height);
+                        const primaryColor = getComputedStyle(htmlEl).getPropertyValue('--color-primary').trim() || '#10b981';
+
+                        leaves.forEach((leaf) => {
+                            leaf.y += leaf.speedY;
+                            leaf.x += leaf.speedX + Math.sin(leaf.angle) * 0.3;
+                            leaf.angle += leaf.spin;
+
+                            if (leaf.y > leavesCanvas.height + 20) {
+                                leaf.y = -20;
+                                leaf.x = Math.random() * leavesCanvas.width;
+                            }
+                            if (leaf.x > leavesCanvas.width + 20) leaf.x = -20;
+                            if (leaf.x < -20) leaf.x = leavesCanvas.width + 20;
+
+                            lCtx.save();
+                            lCtx.translate(leaf.x, leaf.y);
+                            lCtx.rotate(leaf.angle);
+                            lCtx.globalAlpha = leaf.opacity;
+                            lCtx.fillStyle = primaryColor;
+
+                            // Yaprak formu çizimi
+                            lCtx.beginPath();
+                            lCtx.ellipse(0, 0, leaf.size, leaf.size * 0.5, 0, 0, Math.PI * 2);
+                            lCtx.fill();
+                            lCtx.restore();
+                        });
+                    }
+                    requestAnimationFrame(animateLeaves);
+                };
+                animateLeaves();
+            }
+
+            /* ----------------------------------------------------------------------
+               3. GERİ DÖNÜŞÜM RAPORU & İSTATİSTİKLER SEKMELERİ
+               ---------------------------------------------------------------------- */
+            const reportData = {
+                turkey: {
+                    title: 'Türkiye Sıfır Atık Geri Kazanım Oranları',
+                    badge: '2025-2026 Ulusal Veriler',
+                    footnote: '* Türkiye Sıfır Atık Projesi kapsamında belediyeler, sanayi tesisleri ve lisanslı toplama merkezlerinin ortalama verileridir.',
+                    energy: '1.45 Milyar kWh',
+                    energyDesc: 'Yaklaşık 480 bin hanenin yıllık elektrik tüketimine eşdeğer.',
+                    trees: '34.2 Milyon Ağaç',
+                    treesDesc: 'Kağıt ve karton ayrıştırma ile korunan orman varlığı.',
+                    carbon: '4.8 Milyon Ton CO₂',
+                    carbonDesc: 'Sera gazı salınımında sağlanan doğrudan azalma.',
+                    bars: [
+                        { label: 'Kağıt & Karton', percent: 58, color: 'bg-blue-600' },
+                        { label: 'Metal (Alüminyum & Çelik)', percent: 64, color: 'bg-slate-600' },
+                        { label: 'Cam Ambalaj', percent: 46, color: 'bg-emerald-600' },
+                        { label: 'Plastik Ambalaj', percent: 38, color: 'bg-amber-500' },
+                        { label: 'Elektronik Atık (E-Atık)', percent: 29, color: 'bg-purple-600' }
+                    ]
+                },
+                global: {
+                    title: 'Küresel Geri Dönüşüm & Döngüsel Ekonomi Raporu',
+                    badge: 'Küresel Ortalama Veriler',
+                    footnote: '* Birleşmiş Milletler Çevre Programı (UNEP) ve Küresel Atık Yönetimi raporlarından derlenen ortalama oranlardır.',
+                    energy: '18.6 Milyar kWh',
+                    energyDesc: 'Küresel ölçekte birincil üretim yerine geri kazanımla korunan enerji.',
+                    trees: '410 Milyon Ağaç',
+                    treesDesc: 'Dünya genelinde kağıt geri dönüşümüyle kurtarılan ağaç sayısı.',
+                    carbon: '700 Milyon Ton CO₂',
+                    carbonDesc: 'Küresel karbon emisyonunda geri dönüşümün önlediği salınım.',
+                    bars: [
+                        { label: 'Metal (Alüminyum & Çelik)', percent: 71, color: 'bg-slate-600' },
+                        { label: 'Kağıt & Karton', percent: 62, color: 'bg-blue-600' },
+                        { label: 'Cam Ambalaj', percent: 42, color: 'bg-emerald-600' },
+                        { label: 'Elektronik Atık (E-Atık)', percent: 22, color: 'bg-purple-600' },
+                        { label: 'Plastik Ambalaj', percent: 19, color: 'bg-amber-500' }
+                    ]
+                }
+            };
+
+            const renderReport = (key) => {
+                const data = reportData[key];
+                if (!data) return;
+
+                const titleEl = document.getElementById('report-title');
+                const badgeEl = document.getElementById('report-year-badge');
+                const footEl = document.getElementById('report-footnote');
+                const barsContainer = document.getElementById('report-bars-container');
+
+                if (titleEl) titleEl.textContent = data.title;
+                if (badgeEl) badgeEl.textContent = data.badge;
+                if (footEl) footEl.textContent = data.footnote;
+
+                const statEnergy = document.getElementById('stat-energy');
+                const statEnergyDesc = document.getElementById('stat-energy-desc');
+                const statTrees = document.getElementById('stat-trees');
+                const statTreesDesc = document.getElementById('stat-trees-desc');
+                const statCarbon = document.getElementById('stat-carbon');
+                const statCarbonDesc = document.getElementById('stat-carbon-desc');
+
+                if (statEnergy) statEnergy.textContent = data.energy;
+                if (statEnergyDesc) statEnergyDesc.textContent = data.energyDesc;
+                if (statTrees) statTrees.textContent = data.trees;
+                if (statTreesDesc) statTreesDesc.textContent = data.treesDesc;
+                if (statCarbon) statCarbon.textContent = data.carbon;
+                if (statCarbonDesc) statCarbonDesc.textContent = data.carbonDesc;
+
+                if (barsContainer) {
+                    barsContainer.innerHTML = data.bars.map((item) => `
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1.5">
+                                <span>${item.label}</span>
+                                <span style="color: var(--color-primary);">%${item.percent}</span>
+                            </div>
+                            <div class="w-full h-3 rounded-full overflow-hidden" style="background-color: var(--color-bg-alt);">
+                                <div class="${item.color} h-full rounded-full transition-all duration-700" style="width: ${item.percent}%"></div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            };
+
+            const reportTabs = document.querySelectorAll('.report-tab-btn');
+            reportTabs.forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    const tabKey = tab.getAttribute('data-report-tab');
+                    reportTabs.forEach((t) => {
+                        t.style.backgroundColor = 'transparent';
+                        t.classList.remove('text-white');
+                        t.classList.add('opacity-75');
+                    });
+                    tab.style.backgroundColor = 'var(--color-primary)';
+                    tab.classList.add('text-white');
+                    tab.classList.remove('opacity-75');
+                    renderReport(tabKey);
+                });
+            });
+
+            renderReport('turkey');
+
+            /* ----------------------------------------------------------------------
+               4. İNTERAKTİF ATIK AYRIŞTIRMA SİMÜLASYONU (MİNİ OYUN)
+               ---------------------------------------------------------------------- */
+            const wasteCatalog = [
+                { id: 'w1', name: 'Pet Su Şişesi', type: 'plastic', icon: 'fa-bottle-water', color: 'text-amber-500', tip: 'Plastik şişeler sarı kutuda toplanır ve elyaf/ambalaj olarak geri döner.' },
+                { id: 'w2', name: 'Eski Gazete', type: 'paper', icon: 'fa-newspaper', color: 'text-blue-600', tip: 'Gazeteler temiz kağıt sınıfındadır ve mavi kutuya atılır.' },
+                { id: 'w3', name: 'Cam Kavanoz', type: 'glass', icon: 'fa-jar', color: 'text-emerald-600', tip: 'Cam kavanozlar sonsuz kez geri dönüştürülebilir; yeşil kutuya gider.' },
+                { id: 'w4', name: 'Alüminyum Kutu', type: 'metal', icon: 'fa-can-food', color: 'text-slate-600', tip: 'Alüminyum içecek kutuları gri metal kutusunda geri kazanılır.' },
+                { id: 'w5', name: 'Muz Kabuğu', type: 'organic', icon: 'fa-apple-whole', color: 'text-amber-800', tip: 'Meyve kabukları organiktir, kompost yapılarak toprağı besler.' },
+                { id: 'w6', name: 'Bitmiş Kalem Pil', type: 'ewaste', icon: 'fa-battery-empty', color: 'text-purple-700', tip: 'Piller ağır metal içerir; kesinlikle özel atık pil/e-atık kutusuna atılmalıdır.' },
+                { id: 'w7', name: 'Kargo Kartonu', type: 'paper', icon: 'fa-box-open', color: 'text-blue-600', tip: 'Karton koliler katlanarak mavi kağıt kutusuna bırakılır.' },
+                { id: 'w8', name: 'Şampuan Şişesi', type: 'plastic', icon: 'fa-pump-soap', color: 'text-amber-500', tip: 'HDPE plastik şampuan şişeleri durulanıp sarı kutuya atılır.' },
+                { id: 'w9', name: 'Maden Suyu Şişesi', type: 'glass', icon: 'fa-wine-bottle', color: 'text-emerald-600', tip: 'Cam içecek şişeleri yeşil cam kumbarasına atılmalıdır.' },
+                { id: 'w10', name: 'Konserve Kutusu', type: 'metal', icon: 'fa-drum-steelpan', color: 'text-slate-600', tip: 'Çelik konserve kutuları gri metal geri dönüşüm kutusuna aittir.' },
+                { id: 'w11', name: 'Elma Koçanı', type: 'organic', icon: 'fa-seedling', color: 'text-amber-800', tip: 'Sebze ve meyve artıkları kahverengi organik kutusunda toplanır.' },
+                { id: 'w12', name: 'Kırık Telefon', type: 'ewaste', icon: 'fa-mobile-screen-button', color: 'text-purple-700', tip: 'Elektronik cihazlar değerli metaller barındırır; e-atık kutusuna gider.' },
+                { id: 'w13', name: 'Plastik Poşet', type: 'plastic', icon: 'fa-bag-shopping', color: 'text-amber-500', tip: 'Temiz naylon poşetler sarı plastik kutusunda geri dönüştürülür.' },
+                { id: 'w14', name: 'Kullanılmış Defter', type: 'paper', icon: 'fa-book', color: 'text-blue-600', tip: 'Kağıt defterler mavi geri dönüşüm kutusuna atılır.' },
+                { id: 'w15', name: 'Bozuk Şarj Kablosu', type: 'ewaste', icon: 'fa-plug', color: 'text-purple-700', tip: 'Kablolar bakır içerir ve e-atık merkezlerinde ayrıştırılır.' },
+                { id: 'w16', name: 'Çay Posası', type: 'organic', icon: 'fa-mug-hot', color: 'text-amber-800', tip: 'Çay posası mükemmel bir doğal kompost malzemesidir.' }
+            ];
+
+            let simState = {
+                score: 0,
+                combo: 0,
+                correctCount: 0,
+                wrongCount: 0,
+                selectedWasteId: null,
+                remainingItems: []
+            };
+
+            const wastePoolEl = document.getElementById('waste-pool');
+            const simScoreEl = document.getElementById('sim-score');
+            const simComboEl = document.getElementById('sim-combo');
+            const simLevelEl = document.getElementById('sim-level');
+            const simRemainingEl = document.getElementById('sim-remaining');
+            const simFeedbackEl = document.getElementById('sim-feedback');
+            const simCompletePanel = document.getElementById('sim-complete-panel');
+            const simFinalSummary = document.getElementById('sim-final-summary');
+            const simBannerTitle = document.getElementById('sim-banner-title');
+            const simOpenModalBtn = document.getElementById('sim-open-modal-btn');
+
+            // Kazanma / Tebrik Modalı Elemanları
+            const winModalOverlay = document.getElementById('win-modal-overlay');
+            const winModalTitle = document.getElementById('win-modal-title');
+            const winModalSubtitle = document.getElementById('win-modal-subtitle');
+            const winModalScore = document.getElementById('win-modal-score');
+            const winModalAccuracy = document.getElementById('win-modal-accuracy');
+            const winModalImpact = document.getElementById('win-modal-impact');
+            const winModalCloseBtn = document.getElementById('win-modal-close-btn');
+            const winModalDismissBtn = document.getElementById('win-modal-dismiss-btn');
+            const winModalReplayBtn = document.getElementById('win-modal-replay-btn');
+            const confettiCanvas = document.getElementById('confetti-canvas');
+
+            let confettiAnimId = null;
+
+            const stopConfetti = () => {
+                if (confettiAnimId) {
+                    cancelAnimationFrame(confettiAnimId);
+                    confettiAnimId = null;
+                }
+                if (confettiCanvas) {
+                    const cCtx = confettiCanvas.getContext('2d');
+                    if (cCtx) cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                }
+            };
+
+            const startConfetti = () => {
+                if (!confettiCanvas) return;
+                stopConfetti();
+
+                const cCtx = confettiCanvas.getContext('2d');
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+
+                const colors = ['#10b981', '#f59e0b', '#ec4899', '#3b82f6', '#a855f7', '#facc15', '#34d399'];
+                const particles = [];
+
+                for (let i = 0; i < 110; i++) {
+                    particles.push({
+                        x: Math.random() * confettiCanvas.width,
+                        y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+                        w: 7 + Math.random() * 8,
+                        h: 5 + Math.random() * 7,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        speedY: 2.2 + Math.random() * 3.5,
+                        speedX: -1.8 + Math.random() * 3.6,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: -0.08 + Math.random() * 0.16,
+                        isLeaf: i % 3 === 0
+                    });
+                }
+
+                const animateConfetti = () => {
+                    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+                    particles.forEach((p) => {
+                        p.y += p.speedY;
+                        p.x += p.speedX + Math.sin(p.angle) * 0.8;
+                        p.angle += p.spin;
+
+                        if (p.y > confettiCanvas.height + 20) {
+                            p.y = -20;
+                            p.x = Math.random() * confettiCanvas.width;
+                        }
+
+                        cCtx.save();
+                        cCtx.translate(p.x, p.y);
+                        cCtx.rotate(p.angle);
+                        cCtx.fillStyle = p.color;
+
+                        if (p.isLeaf) {
+                            cCtx.beginPath();
+                            cCtx.ellipse(0, 0, p.w * 0.8, p.h * 0.45, 0, 0, Math.PI * 2);
+                            cCtx.fill();
+                        } else {
+                            cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        }
+                        cCtx.restore();
+                    });
+
+                    confettiAnimId = requestAnimationFrame(animateConfetti);
+                };
+
+                animateConfetti();
+            };
+
+            const closeWinModal = () => {
+                if (winModalOverlay) {
+                    winModalOverlay.classList.add('hidden');
+                }
+                stopConfetti();
+            };
+
+            const openWinModal = () => {
+                const totalAttempts = simState.correctCount + simState.wrongCount;
+                const accuracy = totalAttempts > 0 ? Math.round((simState.correctCount / totalAttempts) * 100) : 100;
+                const co2Saved = (simState.correctCount * 0.28).toFixed(1);
+                const energySaved = (simState.correctCount * 1.4).toFixed(1);
+
+                const celebrationTitles = [
+                    { title: 'Tebrikler, Doğa Kahramanı! 🎉', sub: 'Tüm atıkları kusursuz şekilde ayrıştırarak gezegenimize nefes aldırdın!' },
+                    { title: 'Muhteşem İş Çıkardın! 🌍', sub: 'Sıfır atık bilincinle geri dönüşüm döngüsünün en güçlü halkası oldun!' },
+                    { title: 'Geri Dönüşüm Şampiyonu! 🏆', sub: 'Harika bir performans sergileyerek atıkları yeniden hammaddeye kazandırdın!' }
+                ];
+                const chosen = accuracy >= 90 ? celebrationTitles[2] : celebrationTitles[Math.floor(Math.random() * celebrationTitles.length)];
+
+                if (winModalTitle) winModalTitle.textContent = chosen.title;
+                if (winModalSubtitle) winModalSubtitle.textContent = chosen.sub;
+                if (winModalScore) winModalScore.textContent = `${simState.score} Puan`;
+                if (winModalAccuracy) winModalAccuracy.textContent = `%${accuracy}`;
+                if (winModalImpact) {
+                    winModalImpact.textContent = `Bu turda ayrıştırdığın ${simState.correctCount} atıkla yaklaşık ${co2Saved} kg CO₂ salımını önledin ve ${energySaved} kWh enerji tasarrufu sağladın!`;
+                }
+
+                if (simBannerTitle) simBannerTitle.textContent = chosen.title;
+                if (simFinalSummary) {
+                    simFinalSummary.textContent = `Toplam Puan: ${simState.score} | Doğruluk: %${accuracy} | Önlenen Karbon: ${co2Saved} kg CO₂. Harika bir doğa dostusun!`;
+                }
+
+                if (winModalOverlay) {
+                    winModalOverlay.classList.remove('hidden');
+                    startConfetti();
+                }
+            };
+
+            if (winModalCloseBtn) winModalCloseBtn.addEventListener('click', closeWinModal);
+            if (winModalDismissBtn) winModalDismissBtn.addEventListener('click', closeWinModal);
+            if (winModalOverlay) {
+                winModalOverlay.addEventListener('click', (e) => {
+                    if (e.target === winModalOverlay) closeWinModal();
+                });
+            }
+            if (simOpenModalBtn) {
+                simOpenModalBtn.addEventListener('click', () => {
+                    if (winModalOverlay) {
+                        winModalOverlay.classList.remove('hidden');
+                        startConfetti();
+                    }
+                });
+            }
+
+            const updateSimHUD = () => {
+                if (simScoreEl) simScoreEl.textContent = simState.score;
+                if (simComboEl) simComboEl.textContent = `${simState.combo}x`;
+                const level = Math.floor(simState.correctCount / 5) + 1;
+                if (simLevelEl) simLevelEl.textContent = level;
+                if (simRemainingEl) simRemainingEl.textContent = simState.remainingItems.length;
+            };
+
+            const setSimFeedback = (isSuccess, text) => {
+                if (!simFeedbackEl) return;
+                if (isSuccess) {
+                    simFeedbackEl.style.borderColor = '#10b981';
+                    simFeedbackEl.innerHTML = `<i class="fa-solid fa-circle-check text-lg text-emerald-500"></i><span>${text}</span>`;
+                } else {
+                    simFeedbackEl.style.borderColor = '#ef4444';
+                    simFeedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-lg text-rose-500"></i><span>${text}</span>`;
+                }
+            };
+
+            const renderWastePool = () => {
+                if (!wastePoolEl) return;
+                wastePoolEl.innerHTML = '';
+
+                simState.remainingItems.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.className = 'waste-item p-3 rounded-2xl border flex flex-col items-center justify-center text-center gap-1.5 shadow-sm';
+                    card.style.backgroundColor = 'var(--color-card)';
+                    card.style.borderColor = 'var(--color-border)';
+                    card.setAttribute('draggable', 'true');
+                    card.setAttribute('data-waste-id', item.id);
+
+                    if (simState.selectedWasteId === item.id) {
+                        card.classList.add('selected-waste');
+                    }
+
+                    card.innerHTML = `
+                        <i class="fa-solid ${item.icon} text-2xl ${item.color}"></i>
+                        <span class="text-xs font-bold leading-tight">${item.name}</span>
+                    `;
+
+                    // Tıklama ile seçme (Mobil & kolay erişim)
+                    card.addEventListener('click', () => {
+                        simState.selectedWasteId = (simState.selectedWasteId === item.id) ? null : item.id;
+                        renderWastePool();
+                        if (simState.selectedWasteId && simFeedbackEl) {
+                            simFeedbackEl.style.borderColor = 'var(--color-primary)';
+                            simFeedbackEl.innerHTML = `<i class="fa-solid fa-hand-pointer text-lg" style="color: var(--color-primary);"></i><span><strong>${item.name}</strong> seçildi! Şimdi aşağıdaki uygun geri dönüşüm kutusuna tıklayın.</span>`;
+                        }
+                    });
+
+                    // Sürükleme başlatma
+                    card.addEventListener('dragstart', (e) => {
+                        simState.selectedWasteId = item.id;
+                        if (e.dataTransfer) {
+                            e.dataTransfer.setData('text/plain', item.id);
+                            e.dataTransfer.effectAllowed = 'move';
+                        }
+                    });
+
+                    wastePoolEl.appendChild(card);
+                });
+            };
+
+            const handleWasteDropToBin = (wasteId, binType) => {
+                if (!wasteId) return;
+                const itemIndex = simState.remainingItems.findIndex((w) => w.id === wasteId);
+                if (itemIndex === -1) return;
+
+                const item = simState.remainingItems[itemIndex];
+
+                if (item.type === binType) {
+                    // Doğru eşleşme
+                    simState.combo += 1;
+                    simState.correctCount += 1;
+                    const gained = 10 + (simState.combo - 1) * 5;
+                    simState.score += gained;
+                    simState.remainingItems.splice(itemIndex, 1);
+                    simState.selectedWasteId = null;
+
+                    setSimFeedback(true, `Harika! (+${gained} Puan) ${item.tip}`);
+                    renderWastePool();
+                    updateSimHUD();
+
+                    if (simState.remainingItems.length === 0) {
+                        if (simCompletePanel) {
+                            simCompletePanel.classList.remove('hidden');
+                        }
+                        openWinModal();
+                    }
+                } else {
+                    // Yanlış eşleşme
+                    simState.combo = 0;
+                    simState.wrongCount += 1;
+                    simState.score = Math.max(0, simState.score - 5);
+                    updateSimHUD();
+
+                    const binNames = {
+                        plastic: 'Plastik (Sarı)',
+                        paper: 'Kağıt (Mavi)',
+                        glass: 'Cam (Yeşil)',
+                        metal: 'Metal (Gri)',
+                        organic: 'Organik (Kahverengi)',
+                        ewaste: 'E-Atık & Pil (Mor)'
+                    };
+
+                    setSimFeedback(false, `Yanlış kutu! "${item.name}" ${binNames[binType]} kutusuna ait değil. İpucu: ${item.tip}`);
+                }
+            };
+
+            // Kutu olaylarını bağla (Sürükle-bırak & Tıklama)
+            const binBoxes = document.querySelectorAll('.bin-box');
+            binBoxes.forEach((bin) => {
+                const binType = bin.getAttribute('data-bin');
+
+                bin.addEventListener('click', () => {
+                    if (simState.selectedWasteId) {
+                        handleWasteDropToBin(simState.selectedWasteId, binType);
+                    } else if (simFeedbackEl) {
+                        simFeedbackEl.innerHTML = `<i class="fa-solid fa-circle-info text-lg" style="color: var(--color-primary);"></i><span>Önce yukarıdaki havuzdan bir atık seçin veya sürükleyin.</span>`;
+                    }
+                });
+
+                bin.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    bin.classList.add('drag-over');
+                });
+
+                bin.addEventListener('dragleave', () => {
+                    bin.classList.remove('drag-over');
+                });
+
+                bin.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    bin.classList.remove('drag-over');
+                    const droppedId = (e.dataTransfer && e.dataTransfer.getData('text/plain')) || simState.selectedWasteId;
+                    handleWasteDropToBin(droppedId, binType);
+                });
+            });
+
+            const initSimulation = () => {
+                closeWinModal();
+                // Karıştırılmış kopya oluştur
+                const shuffled = [...wasteCatalog].sort(() => Math.random() - 0.5);
+                simState = {
+                    score: 0,
+                    combo: 0,
+                    correctCount: 0,
+                    wrongCount: 0,
+                    selectedWasteId: null,
+                    remainingItems: shuffled
+                };
+                if (simCompletePanel) simCompletePanel.classList.add('hidden');
+                if (simFeedbackEl) {
+                    simFeedbackEl.style.borderColor = 'var(--color-border)';
+                    simFeedbackEl.innerHTML = `<i class="fa-solid fa-circle-info text-lg" style="color: var(--color-primary);"></i><span>Başlamak için aşağıdan bir atık seçin ve uygun geri dönüşüm kutusuna gönderin.</span>`;
+                }
+                renderWastePool();
+                updateSimHUD();
+            };
+
+            const simResetBtn = document.getElementById('sim-reset-btn');
+            const simPlayAgainBtn = document.getElementById('sim-play-again-btn');
+            if (simResetBtn) simResetBtn.addEventListener('click', initSimulation);
+            if (simPlayAgainBtn) simPlayAgainBtn.addEventListener('click', initSimulation);
+            if (winModalReplayBtn) winModalReplayBtn.addEventListener('click', initSimulation);
+
+            initSimulation();
+
+            /* ----------------------------------------------------------------------
+               5. ETKİLEŞİMLİ ZİHİN HARİTASI (MIND MAP)
+               ---------------------------------------------------------------------- */
+            const mindMapData = {
+                reduce: {
+                    title: '1. Azalt (Reduce)',
+                    desc: 'En iyi atık, hiç üretilmeyen atıktır. İhtiyaç dışı tüketimden kaçınmak ve aşırı ambalajlı ürünleri tercih etmemek döngünün ilk ve en güçlü adımıdır.',
+                    tips: [
+                        'Alışverişe çıkarken bez çanta ve file taşıyın.',
+                        'Tek kullanımlık plastik bardak ve pipet yerine matara/termos kullanın.',
+                        'Faturalarınızı ve belgelerinizi dijital ortamda takip ederek kağıt tüketimini azaltın.'
+                    ],
+                    impact: 'Hammadde madenciliğini ve üretim kaynaklı karbon ayak izini %40\'a kadar azaltır.'
+                },
+                reuse: {
+                    title: '2. Yeniden Kullan (Reuse)',
+                    desc: 'Ürünlerin kullanım ömrünü uzatmak, onarmak veya farklı bir amaçla yeniden değerlendirmek kaynak tüketimini ciddi oranda düşürür.',
+                    tips: [
+                        'Cam kavanozları bakliyat ve baharat saklama kabı olarak değerlendirin.',
+                        'Kullanmadığınız kıyafet ve kitapları ihtiyaç sahiplerine bağışlayın.',
+                        'Bozulan elektronik eşyaları yenisiyle değiştirmeden önce tamir ettirmeyi deneyin.'
+                    ],
+                    impact: 'Yeni üretim için gereken su ve enerji tüketimini doğrudan sıfırlar.'
+                },
+                sort: {
+                    title: '3. Ayrıştır (Sort)',
+                    desc: 'Atıkların kaynağında (evde, okulda, iş yerinde) temiz ve kuru şekilde türlerine göre ayrılması geri dönüşüm verimliliğinin temelidir.',
+                    tips: [
+                        'Evinizde geri dönüşüm ve organik atıklar için ayrı bölmeler oluşturun.',
+                        'Ambalaj atıklarını yiyecek ve sıvı kalıntılarından arındırarak kutuya atın.',
+                        'Atık pilleri ve kızartmalık bitkisel yağları asla genel çöpe veya lavaboya dökmeyin.'
+                    ],
+                    impact: 'Temiz ayrıştırılan atıkların hammaddeye dönüşüm oranı %90\'ın üzerine çıkar.'
+                },
+                recycle: {
+                    title: '4. Geri Dönüştür (Recycle)',
+                    desc: 'Ayrıştırılan kağıt, plastik, cam ve metal atıkların endüstriyel işlemlerden geçirilerek yeniden üretim sürecine hammadde olarak kazandırılmasıdır.',
+                    tips: [
+                        'Ürün ambalajları üzerindeki geri dönüşüm sembollerini ve kodlarını kontrol edin.',
+                        'Karton kutuları ve pet şişeleri sıkıştırarak toplama araçlarının yakıt tasarrufuna katkı sağlayın.',
+                        'Geri dönüştürülmüş malzemeden üretilmiş ürünleri satın alarak döngüyü destekleyin.'
+                    ],
+                    impact: 'Alüminyum geri dönüşümü %95, kağıt geri dönüşümü %60 enerji tasarrufu sağlar.'
+                },
+                compost: {
+                    title: '5. Kompost Yap (Compost)',
+                    desc: 'Mutfak ve bahçe kaynaklı organik atıkların mikroorganizmalar yardımıyla ayrıştırılarak zengin içerikli doğal toprak gübresine dönüştürülmesidir.',
+                    tips: [
+                        'Azot zengini yeşil atıklar (meyve/sebze kabuğu) ile karbon zengini kahverengi atıkları (kuru yaprak, talaş) dengeleyin.',
+                        'Kompost karışımını düzenli havalandırarak kokusuz ve hızlı olgunlaşmasını sağlayın.',
+                        'Elde ettiğiniz doğal kompostu saksı bitkilerinizde ve bahçenizde kullanın.'
+                    ],
+                    impact: 'Çöp sahalarındaki metan gazı salınımını önler ve toprağın su tutma kapasitesini artırır.'
+                }
+            };
+
+            const renderMindDetail = (key) => {
+                const info = mindMapData[key];
+                if (!info) return;
+
+                const titleEl = document.getElementById('mind-detail-title');
+                const descEl = document.getElementById('mind-detail-desc');
+                const tipsEl = document.getElementById('mind-detail-tips');
+                const impactEl = document.getElementById('mind-detail-impact');
+
+                if (titleEl) titleEl.textContent = info.title;
+                if (descEl) descEl.textContent = info.desc;
+                if (impactEl) impactEl.textContent = info.impact;
+
+                if (tipsEl) {
+                    tipsEl.innerHTML = info.tips.map((tip) => `
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check-circle mt-1 shrink-0" style="color: var(--color-primary);"></i>
+                            <span>${tip}</span>
+                        </li>
+                    `).join('');
+                }
+            };
+
+            const mindNodes = document.querySelectorAll('.mindmap-node');
+            mindNodes.forEach((node) => {
+                node.addEventListener('click', () => {
+                    const key = node.getAttribute('data-mind-key');
+                    mindNodes.forEach((n) => n.classList.remove('active-node'));
+                    node.classList.add('active-node');
+                    renderMindDetail(key);
+                });
+            });
+
+            renderMindDetail('reduce');
+
+            /* ----------------------------------------------------------------------
+               6. GÖRSEL REHBER KATEGORİ FİLTRELEME
+               ---------------------------------------------------------------------- */
+            const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+            const galleryCards = document.querySelectorAll('.gallery-card');
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const category = btn.getAttribute('data-filter');
+
+                    // Aktif buton stilini güncelle
+                    filterBtns.forEach((b) => {
+                        b.style.backgroundColor = 'var(--color-card)';
+                        b.classList.remove('text-white');
+                    });
+                    btn.style.backgroundColor = 'var(--color-primary)';
+                    btn.classList.add('text-white');
+
+                    // Kartları filtrele
+                    galleryCards.forEach((card) => {
+                        const cardCat = card.getAttribute('data-category');
+                        if (category === 'all' || cardCat === category) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            /* ----------------------------------------------------------------------
+               7. EĞİTİM VİDEOLARI & HTML5 CANVAS SÜREÇ ANİMASYONU
+               ---------------------------------------------------------------------- */
+            const eduCanvas = document.getElementById('edu-video-canvas');
+            const videoBadgeTitle = document.getElementById('video-badge-title');
+            const videoStatusPill = document.getElementById('video-status-pill');
+            const videoSubtitleText = document.getElementById('video-subtitle-text');
+            const videoPlayBtn = document.getElementById('video-play-btn');
+            const videoPauseBtn = document.getElementById('video-pause-btn');
+            const videoRestartBtn = document.getElementById('video-restart-btn');
+            const videoSelectBtns = document.querySelectorAll('.video-select-btn');
+
+            const videoModules = [
+                {
+                    title: 'Modül 1: Atık Ayrıştırma Tesisi Nasıl Çalışır?',
+                    subtitles: [
+                        '1. Adım: Karışık ambalaj atıkları konveyör bandına boşaltılır.',
+                        '2. Adım: Güçlü mıknatıslar çelik ve demir metalleri yukarı çeker.',
+                        '3. Adım: Optik sensörler plastik ve kağıt türlerini kızılötesi ile ayırır.',
+                        '4. Adım: Ayrışan malzemeler sıkıştırılarak balyalanır ve fabrikalara gönderilir.'
+                    ]
+                },
+                {
+                    title: 'Modül 2: Evde Kompost Yapım Süreci',
+                    subtitles: [
+                        '1. Adım: Kompost kutusunun tabanına hava akışı için kuru dallar ve yapraklar serilir.',
+                        '2. Adım: Azot kaynağı olan meyve-sebze kabukları (Yeşil katman) eklenir.',
+                        '3. Adım: Üzeri karbon kaynağı kuru yaprak veya talaş (Kahverengi katman) ile örtülür.',
+                        '4. Adım: Nem ve oksijen dengesiyle 6-8 haftada zengin doğal humus elde edilir.'
+                    ]
+                },
+                {
+                    title: 'Modül 3: Plastiklerin Yeni Hayat Yolculuğu',
+                    subtitles: [
+                        '1. Adım: Toplanan PET şişeler renklerine ve polimer türlerine göre ayrılır.',
+                        '2. Adım: Kırma makinelerinde küçük plastik pullar (flake) haline getirilir.',
+                        '3. Adım: Sıcak yıkama ile etiket ve kalıntılardan arındırılıp kurutulur.',
+                        '4. Adım: Eritilerek granül hammaddeye dönüşür ve yeni şişe/tekstil ürünü olur.'
+                    ]
+                }
+            ];
+
+            let currentVideoIdx = 0;
+            let isVideoPlaying = true;
+            let videoTick = 0;
+
+            if (eduCanvas) {
+                const vCtx = eduCanvas.getContext('2d');
+
+                const resizeEduCanvas = () => {
+                    const rect = eduCanvas.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        eduCanvas.width = rect.width;
+                        eduCanvas.height = rect.height;
+                    }
+                };
+                resizeEduCanvas();
+                window.addEventListener('resize', resizeEduCanvas);
+
+                const drawRoundedRect = (ctx, x, y, w, h, r, fill) => {
+                    ctx.beginPath();
+                    ctx.roundRect(x, y, w, h, r);
+                    ctx.fillStyle = fill;
+                    ctx.fill();
+                };
+
+                const renderVideoFrame = () => {
+                    if (isVideoPlaying) {
+                        videoTick += 1;
+                    }
+
+                    const W = eduCanvas.width;
+                    const H = eduCanvas.height;
+                    if (W === 0 || H === 0) {
+                        requestAnimationFrame(renderVideoFrame);
+                        return;
+                    }
+
+                    // Sahne aşaması (0..3 arası döngü)
+                    const cycle = (videoTick % 480) / 480;
+                    const stageIndex = Math.min(3, Math.floor(cycle * 4));
+
+                    // Altyazıyı güncelle
+                    const currentMod = videoModules[currentVideoIdx];
+                    if (videoSubtitleText && currentMod) {
+                        videoSubtitleText.textContent = currentMod.subtitles[stageIndex];
+                    }
+
+                    // Arka plan temizle
+                    vCtx.fillStyle = '#0f172a';
+                    vCtx.fillRect(0, 0, W, H);
+
+                    // Hafif ızgara çizgileri
+                    vCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                    vCtx.lineWidth = 1;
+                    for (let gx = 0; gx < W; gx += 40) {
+                        vCtx.beginPath();
+                        vCtx.moveTo(gx, 0);
+                        vCtx.lineTo(gx, H);
+                        vCtx.stroke();
+                    }
+
+                    const centerY = H * 0.52;
+
+                    if (currentVideoIdx === 0) {
+                        // MODÜL 1: ATIK AYRIŞTIRMA TESİSİ (Konveyör Bant + Mıknatıs + Optik Ayırıcı)
+                        drawRoundedRect(vCtx, W * 0.08, centerY + 25, W * 0.84, 18, 9, '#334155');
+
+                        // Dönen bant tekerlekleri
+                        for (let i = 0; i < 6; i++) {
+                            const wx = W * 0.12 + i * (W * 0.76 / 5);
+                            vCtx.beginPath();
+                            vCtx.arc(wx, centerY + 34, 7, 0, Math.PI * 2);
+                            vCtx.fillStyle = '#94a3b8';
+                            vCtx.fill();
+                        }
+
+                        // Üst Mıknatıs Ünitesi
+                        drawRoundedRect(vCtx, W * 0.30, centerY - 85, 70, 32, 8, '#ef4444');
+                        vCtx.fillStyle = '#ffffff';
+                        vCtx.font = 'bold 11px Inter, sans-serif';
+                        vCtx.textAlign = 'center';
+                        vCtx.fillText('MIKNATIS', W * 0.30 + 35, centerY - 65);
+
+                        // Optik Sensör Ünitesi
+                        drawRoundedRect(vCtx, W * 0.58, centerY - 85, 84, 32, 8, '#0284c7');
+                        vCtx.fillStyle = '#ffffff';
+                        vCtx.fillText('OPTİK SENSÖR', W * 0.58 + 42, centerY - 65);
+
+                        // Lazer tarama ışını
+                        if (stageIndex === 2) {
+                            vCtx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+                            vCtx.beginPath();
+                            vCtx.moveTo(W * 0.58 + 42, centerY - 53);
+                            vCtx.lineTo(W * 0.58 + 10, centerY + 25);
+                            vCtx.lineTo(W * 0.58 + 74, centerY + 25);
+                            vCtx.closePath();
+                            vCtx.fill();
+                        }
+
+                        // Hareket eden atık paketleri
+                        const items = [
+                            { offset: 0, color: '#f59e0b', label: 'PET' },
+                            { offset: 0.25, color: '#94a3b8', label: 'METAL' },
+                            { offset: 0.5, color: '#3b82f6', label: 'KAĞIT' },
+                            { offset: 0.75, color: '#10b981', label: 'CAM' }
+                        ];
+
+                        items.forEach((it) => {
+                            const prog = (cycle + it.offset) % 1;
+                            const ix = W * 0.10 + prog * (W * 0.76);
+                            let iy = centerY - 5;
+
+                            // Metal mıknatısa doğru yükselir
+                            if (it.label === 'METAL' && prog > 0.22 && prog < 0.38) {
+                                iy -= 35;
+                            }
+
+                            drawRoundedRect(vCtx, ix, iy, 36, 26, 6, it.color);
+                            vCtx.fillStyle = '#ffffff';
+                            vCtx.font = 'bold 9px Inter, sans-serif';
+                            vCtx.fillText(it.label, ix + 18, iy + 16);
+                        });
+
+                    } else if (currentVideoIdx === 1) {
+                        // MODÜL 2: EVDE KOMPOST YAPIM SÜRECİ
+                        const boxW = Math.min(260, W * 0.45);
+                        const boxH = H * 0.46;
+                        const boxX = (W - boxW) / 2;
+                        const boxY = H * 0.25;
+
+                        // Kompost Haznesi
+                        vCtx.strokeStyle = '#a8a29e';
+                        vCtx.lineWidth = 4;
+                        vCtx.strokeRect(boxX, boxY, boxW, boxH);
+
+                        const layers = [
+                            { color: '#78350f', label: '1. Kuru Dal & Yaprak (Karbon)' },
+                            { color: '#15803d', label: '2. Sebze & Meyve Kabuğu (Azot)' },
+                            { color: '#92400e', label: '3. Talaş & Kuru Karton (Karbon)' },
+                            { color: '#065f46', label: '4. Olgun Doğal Kompost Gübresi' }
+                        ];
+
+                        const layerH = (boxH - 12) / 4;
+                        for (let i = 0; i <= stageIndex; i++) {
+                            const ly = boxY + boxH - 6 - (i + 1) * layerH;
+                            drawRoundedRect(vCtx, boxX + 6, ly + 2, boxW - 12, layerH - 4, 6, layers[i].color);
+                            vCtx.fillStyle = '#ffffff';
+                            vCtx.font = 'bold 11px Inter, sans-serif';
+                            vCtx.textAlign = 'center';
+                            vCtx.fillText(layers[i].label, boxX + boxW / 2, ly + layerH / 2 + 4);
+                        }
+
+                    } else {
+                        // MODÜL 3: PLASTİKLERİN YENİ HAYAT YOLCULUĞU (4 Aşamalı Akış)
+                        const steps = [
+                            { title: '1. Toplama', sub: 'Pet Şişe', color: '#f59e0b' },
+                            { title: '2. Kırma', sub: 'Plastik Pul', color: '#0ea5e9' },
+                            { title: '3. Eritme', sub: 'Granül', color: '#8b5cf6' },
+                            { title: '4. Yeni Ürün', sub: 'Elyaf / Şişe', color: '#10b981' }
+                        ];
+
+                        const stepW = Math.min(135, W * 0.19);
+                        const gap = (W - stepW * 4) / 5;
+
+                        steps.forEach((st, idx) => {
+                            const sx = gap + idx * (stepW + gap);
+                            const sy = centerY - 40;
+                            const isActive = idx <= stageIndex;
+
+                            drawRoundedRect(vCtx, sx, sy, stepW, 76, 14, isActive ? st.color : '#1e293b');
+                            vCtx.fillStyle = '#ffffff';
+                            vCtx.font = 'bold 12px Inter, sans-serif';
+                            vCtx.textAlign = 'center';
+                            vCtx.fillText(st.title, sx + stepW / 2, sy + 32);
+                            vCtx.font = '11px Inter, sans-serif';
+                            vCtx.fillStyle = 'rgba(255,255,255,0.85)';
+                            vCtx.fillText(st.sub, sx + stepW / 2, sy + 52);
+
+                            // Ok işareti
+                            if (idx < 3) {
+                                vCtx.fillStyle = isActive ? '#34d399' : '#475569';
+                                vCtx.font = 'bold 18px Inter, sans-serif';
+                                vCtx.fillText('→', sx + stepW + gap / 2, sy + 44);
+                            }
+                        });
+                    }
+
+                    // İlerleme çubuğu (Canvas en alt)
+                    vCtx.fillStyle = 'rgba(255,255,255,0.15)';
+                    vCtx.fillRect(0, H - 5, W, 5);
+                    vCtx.fillStyle = '#10b981';
+                    vCtx.fillRect(0, H - 5, W * cycle, 5);
+
+                    requestAnimationFrame(renderVideoFrame);
+                };
+
+                renderVideoFrame();
+            }
+
+            // Video modülü seçme butonları
+            videoSelectBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-video-id'), 10);
+                    if (isNaN(idx)) return;
+
+                    currentVideoIdx = idx;
+                    videoTick = 0;
+                    isVideoPlaying = true;
+
+                    videoSelectBtns.forEach((b) => {
+                        b.style.borderColor = 'var(--color-border)';
+                        b.classList.remove('border-2');
+                    });
+                    btn.style.borderColor = 'var(--color-primary)';
+                    btn.classList.add('border-2');
+
+                    if (videoBadgeTitle && videoModules[idx]) {
+                        videoBadgeTitle.textContent = videoModules[idx].title;
+                    }
+                    if (videoStatusPill) {
+                        videoStatusPill.textContent = 'Oynatılıyor';
+                        videoStatusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/90 text-white';
+                    }
+                });
+            });
+
+            if (videoPlayBtn) {
+                videoPlayBtn.addEventListener('click', () => {
+                    isVideoPlaying = true;
+                    if (videoStatusPill) {
+                        videoStatusPill.textContent = 'Oynatılıyor';
+                        videoStatusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/90 text-white';
+                    }
+                });
+            }
+
+            if (videoPauseBtn) {
+                videoPauseBtn.addEventListener('click', () => {
+                    isVideoPlaying = false;
+                    if (videoStatusPill) {
+                        videoStatusPill.textContent = 'Duraklatıldı';
+                        videoStatusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/90 text-white';
+                    }
+                });
+            }
+
+            if (videoRestartBtn) {
+                videoRestartBtn.addEventListener('click', () => {
+                    videoTick = 0;
+                    isVideoPlaying = true;
+                    if (videoStatusPill) {
+                        videoStatusPill.textContent = 'Oynatılıyor';
+                        videoStatusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/90 text-white';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
